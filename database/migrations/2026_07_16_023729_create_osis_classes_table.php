@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('osis_classes', function (Blueprint $table) {
             $table->id();
+            $table->uuid('uuid')->unique();
+            $table->string('name');
             $table->timestamps();
         });
     }
