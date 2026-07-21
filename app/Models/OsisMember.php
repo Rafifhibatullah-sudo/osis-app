@@ -19,6 +19,7 @@ class OsisMember extends Model
     ];
 
 
+
     public function osisClass()
     {
         return $this->belongsTo(OsisClass::class, 'osis_class_id');

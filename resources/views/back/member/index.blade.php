@@ -12,6 +12,7 @@
                             {{ session('status') }}
                         </div>
                     @endif
+                    <a href="{{ url('member/create') }}" class="btn btn-success btn-sm mb-3">Add member</a>
 
                     <table class="table table-bordered">
                         <thead>

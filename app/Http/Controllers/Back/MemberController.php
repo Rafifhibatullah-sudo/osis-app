@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Back;
 
 use App\Http\Controllers\Controller;
+use App\Models\OsisClass;
+use App\Models\OsisDepartment;
 use App\Models\OsisMember;
 use Illuminate\Http\Request;
 
@@ -30,7 +32,10 @@ class MemberController extends Controller
      */
     public function create()
     {
-        echo 'halaman create member';
+       $classes = OsisClass::get(['id', 'name']);
+       $department = OsisDepartment::get(['id', 'name']);
+        
+        return view('back.member.create', compact('classes', 'department'));
     }
 
     /**
