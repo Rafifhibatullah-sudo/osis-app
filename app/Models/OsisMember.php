@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+
 use Illuminate\Database\Eloquent\Model;
 
 class OsisMember extends Model
@@ -16,9 +17,8 @@ class OsisMember extends Model
         'image',
         'phone',
         'email'
+        
     ];
-
-
 
     public function osisClass()
     {
