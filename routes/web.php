@@ -2,12 +2,17 @@
 
 use App\Http\Controllers\Back\EventController;
 use App\Http\Controllers\Back\MemberController;
+use App\Http\Controllers\Back\ScheduleController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::resource('schedule', ScheduleController::class);
+
+
 Route::resource('event', EventController::class);
 Route::get('event/{id}/edit', [EventController::class, 'edit']);
 Route::delete('/event/{id}', [EventController::class, 'destroy']);

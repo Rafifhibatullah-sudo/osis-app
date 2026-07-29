@@ -30,7 +30,6 @@
                                 <th scope="col">Department</th>
                                 <th scope="col"  width="12%">Date</th>
                                 <th scope="col">Location</th>
-                                <th scope="col">Description</th>
                                 <th scope="col" width="12%">Image</th>
                                 <th scope="col" width="18%">Actions</th>
                             </tr>
@@ -43,7 +42,6 @@
                                     <td>{{ $event->department->name  }}</td>
                                     <td class="text-center">{{ date('d-M-Y', strtotime($event->event_date)) }}</td>
                                     <td>{{ $event->location }}</td>
-                                    <td>{{ Str::limit($event->description, 40, '...')  }}</td>
                                     <td class="text-center">
                                         @if ($event->image)
                                             <img src="{{ asset('storage/events/' . $event->image) }}" alt="Event Image" width="60" class="img-thumbnail">
