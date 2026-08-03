@@ -9,8 +9,11 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [FrontendController::class, 'index'])->name('landing');
 
-Route::resource('schedule', ScheduleController::class);
+Route::get('/sekbit/{slug}', [FrontendController::class, 'showSekbitManual'])->name('sekbit.show');
 
+
+
+Route::resource('schedule', ScheduleController::class);
 
 Route::resource('event', EventController::class);
 Route::get('event/{id}/edit', [EventController::class, 'edit']);

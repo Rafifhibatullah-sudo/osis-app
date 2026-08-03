@@ -3,246 +3,326 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OsisApp - Portal Resmi Organisasi Siswa Intra Sekolah</title>
+    <title>OSIS App - Portal Resmi Organisasi Siswa Intra Sekolah</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
     <style>
         :root {
-            --primary-blue: #0d6efd;
-            --accent-yellow: #ffc107;
-            --dark-navy: #0b132b;
+            --primary-navy: #0a192f;
+            --electric-blue: #00d2ff;
+            --gold-accent: #ffc107;
+            --bg-light: #f8f9fa;
         }
 
         body {
             font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
             color: #2b2d42;
             overflow-x: hidden;
-            background-color: #f8f9fa;
         }
 
-        /* GLASSMORPHISM NAVBAR */
-        .glass-nav {
-            background: rgba(255, 255, 255, 0.85);
+        /* NAVBAR GLASSMORPHISM */
+        .navbar-premium {
+            background: rgba(10, 25, 47, 0.9);
             backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 0;
+            transition: all 0.4s ease;
         }
 
-        /* HERO CAROUSEL */
-        .hero-carousel-wrapper {
-            margin-top: 70px;
-            border-bottom-left-radius: 40px;
-            border-bottom-right-radius: 40px;
+        /* HERO SLIDER AUTO WITH GRADIENT OVERLAY */
+        .hero-slider {
+            margin-top: 75px;
+            height: 80vh;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
             overflow: hidden;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
         }
 
         .carousel-item {
-            height: 550px;
-            transition: transform 1s ease-in-out, opacity 1s ease-in-out !important;
+            height: 80vh;
+            position: relative;
         }
 
-        .overlay-dark {
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.4) 0%, rgba(11, 19, 43, 0.85) 100%);
-            z-index: 1;
+        .carousel-item img {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            filter: brightness(0.45) contrast(1.05);
         }
 
-        .text-shadow-premium {
-            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        .hero-overlay-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            text-align: center;
+            width: 85%;
         }
 
-        /* TOMBOL SLIDER MINIMALIS & KEREN */
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, var(--electric-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* TOMBOL SLIDER ELEGAN */
         .custom-carousel-btn {
-            width: 42px;
-            height: 42px;
-            background: rgba(255, 255, 255, 0.2);
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.15);
             backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-size: 0.9rem;
             transition: all 0.3s ease;
-            opacity: 0.8;
         }
 
         .carousel-control-prev:hover .custom-carousel-btn,
         .carousel-control-next:hover .custom-carousel-btn {
-            background: var(--primary-blue);
-            color: white;
-            border-color: var(--primary-blue);
+            background: var(--electric-blue);
+            color: #000;
             transform: scale(1.1);
-            opacity: 1;
         }
 
-        .carousel-control-prev,
-        .carousel-control-next {
-            width: 5%;
-            margin: 0 15px;
-        }
-
-        /* STRUKTUR INI SECTION */
-        .leadership-card {
-            border: none;
-            border-radius: 24px;
+        /* CARD STRUKTUR INTI OSIS */
+        .leader-card {
             background: #ffffff;
-            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-            position: relative;
-            overflow: hidden;
+            border-radius: 25px;
+            padding: 35px 20px;
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+            text-align: center;
+            height: 100%;
         }
 
-        .leadership-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(13, 110, 253, 0.12) !important;
+        .leader-card:hover {
+            transform: translateY(-12px);
+            background: linear-gradient(135deg, var(--primary-navy) 0%, #172a45 100%);
+            color: white !important;
+            box-shadow: 0 20px 40px rgba(10, 25, 47, 0.2);
         }
 
-        .leadership-card .icon-box {
-            width: 70px;
-            height: 70px;
-            background: rgba(13, 110, 253, 0.1);
-            color: var(--primary-blue);
-            border-radius: 20px;
+        .leader-card:hover h4, 
+        .leader-card:hover p,
+        .leader-card:hover .text-muted {
+            color: white !important;
+        }
+
+        .leader-avatar-circle {
+            width: 80px;
+            height: 80px;
+            background: rgba(0, 210, 255, 0.1);
+            color: #0084ff;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 20px;
+            font-size: 2rem;
             transition: all 0.3s ease;
         }
 
-        .leadership-card:hover .icon-box {
-            background: var(--primary-blue);
-            color: white;
-            transform: rotate(5deg) scale(1.05);
+        .leader-card:hover .leader-avatar-circle {
+            background: var(--electric-blue);
+            color: var(--primary-navy);
+            transform: rotate(10deg);
         }
 
-        /* CARD EVENT & TABLE */
-        .modern-card {
-            border: none;
+        /* SEKBID BOX (CLICKABLE / PINDAH HALAMAN) */
+        .sekbit-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            height: 100%;
+        }
+
+        .sekbit-box {
+            background: #f8f9fa;
+            border: 1px solid rgba(0,0,0,0.05);
             border-radius: 20px;
-            background: #ffffff;
-            transition: all 0.35s ease;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            height: 100%;
         }
 
-        .modern-card:hover {
+        .sekbit-box:hover {
+            background: white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            border-color: var(--electric-blue);
             transform: translateY(-8px);
-            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.08) !important;
         }
 
-        .table-modern {
+        .sekbit-icon {
+            font-size: 2.2rem;
+            color: var(--primary-navy);
+            margin-bottom: 15px;
+        }
+
+        .badge-click {
+            font-size: 0.75rem;
+            background: rgba(0, 210, 255, 0.15);
+            color: #0077b6;
+            padding: 5px 12px;
+            border-radius: 12px;
+            margin-top: 10px;
+            display: inline-block;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .sekbit-box:hover .badge-click {
+            background: var(--electric-blue);
+            color: #0a192f;
+        }
+
+        /* GALERI DOKUMENTASI */
+        .doc-item {
+            position: relative;
             border-radius: 20px;
             overflow: hidden;
-            border: none;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            height: 240px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
         }
 
-        /* FOOTER CREDITS */
-        .footer-premium {
-            background: var(--dark-navy);
-            color: #8d99ae;
-            padding: 45px 0 25px;
+        .doc-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
         }
 
-        .dev-name {
-            color: #00d2ff;
+        .doc-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* FLOATING SOCIAL MEDIA */
+        .social-float {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 100;
+        }
+
+        .social-icon-circle {
+            width: 45px;
+            height: 45px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            color: var(--primary-navy);
             text-decoration: none;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            transition: color 0.3s ease;
+            transition: all 0.3s ease;
         }
 
-        .dev-name:hover {
+        .social-icon-circle:hover {
+            background: var(--electric-blue);
+            color: white;
+            transform: scale(1.15);
+        }
+
+        /* FOOTER & SECRET ACCESS */
+        footer {
+            background: var(--primary-navy);
+            color: #a8b2d1;
+            padding: 60px 0 30px;
+        }
+
+        .secret-portal {
+            opacity: 0.15;
+            transition: all 0.3s ease;
             color: #ffffff;
-            text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+        }
+
+        .secret-portal:hover {
+            opacity: 1;
+            color: var(--electric-blue);
         }
     </style>
 </head>
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-light glass-nav fixed-top shadow-sm">
+    <div class="social-float d-none d-md-flex">
+        <a href="https://www.instagram.com/osis.smknegeri3sekayu?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="social-icon-circle" title="Instagram OSIS"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@osis.smektris?is_from_webapp=1&sender_device=pc" target="_blank" class="social-icon-circle" title="TikTok OSIS"><i class="fab fa-tiktok"></i></a>
+        <a href="https://www.youtube.com/@smektrisofficial703" target="_blank" class="social-icon-circle" title="YouTube OSIS"><i class="fab fa-youtube"></i></a>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-premium fixed-top">
         <div class="container">
-            <a class="navbar-brand fw-bold fs-4 d-flex align-items-center text-primary" href="{{ url('/') }}">
-                <div class="bg-primary text-white rounded-circle p-2 me-2 d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
-                    <i class="fas fa-graduation-cap fs-5"></i>
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+                <div class="bg-info text-dark rounded-circle p-2 me-2 d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
+                    <i class="fas fa-shield-halved fs-5"></i>
                 </div>
-                <span>Osis<span class="text-warning">App</span></span>
+                <span class="fs-4">OSIS<span class="text-info">PORTAL</span></span>
             </a>
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto align-items-center gap-lg-2 fw-medium">
-                    <li class="nav-item"><a class="nav-link px-3" href="#structure">Struktur</a></li>
-                    <li class="nav-item"><a class="nav-link px-3" href="#events">Agenda Event</a></li>
-                    <li class="nav-item"><a class="nav-link px-3" href="#schedule">Jadwal Piket</a></li>
-                    @if (Route::has('login'))
-                        @auth
-                            <li class="nav-item ms-lg-3">
-                                <a href="{{ url('/home') }}" class="btn btn-primary rounded-pill px-4 shadow-sm fw-semibold">
-                                    <i class="fas fa-tachometer-alt me-1"></i> Dashboard
-                                </a>
-                            </li>
-                        @else
-                            <li class="nav-item ms-lg-3">
-                                <a href="{{ route('login') }}" class="btn btn-outline-primary rounded-pill px-4 fw-semibold">
-                                    <i class="fas fa-sign-in-alt me-1"></i> Login Admin
-                                </a>
-                            </li>
-                        @endauth
-                    @endif
+                <ul class="navbar-nav ms-auto fw-medium gap-lg-2">
+                    <li class="nav-item"><a class="nav-link px-3" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#visimisi">Visi Misi</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#struktur">Pimpinan</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#sekbit">Sekbid</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#gallery">Dokumentasi</a></li>
+                    <li class="nav-item ms-lg-3"><a class="btn btn-outline-info rounded-pill px-4" href="#piket">Jadwal Piket</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <section class="hero-carousel-wrapper position-relative">
-        <div id="heroEventCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-pause="false" data-bs-interval="3500">
+    <section id="home" class="hero-slider">
+        <div id="heroCarousel" class="carousel slide carousel-fade h-100" data-bs-ride="carousel" data-bs-pause="false" data-bs-interval="3500">
             
             <div class="carousel-indicators z-3 mb-4">
                 @php $hasImageCount = 0; @endphp
                 @foreach($latestEvents as $key => $event)
                     @if($event->image)
-                        <button type="button" data-bs-target="#heroEventCarousel" data-bs-slide-to="{{ $hasImageCount }}" class="{{ $hasImageCount == 0 ? 'active' : '' }}" aria-current="{{ $hasImageCount == 0 ? 'true' : 'false' }}"></button>
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="{{ $hasImageCount }}" class="{{ $hasImageCount == 0 ? 'active' : '' }}"></button>
                         @php $hasImageCount++; @endphp
                     @endif
                 @endforeach
             </div>
 
-            <div class="carousel-inner">
+            <div class="carousel-inner h-100">
                 @php $activeSet = false; @endphp
                 @forelse($latestEvents as $event)
                     @if($event->image)
-                        <div class="carousel-item {{ !$activeSet ? 'active' : '' }}">
-                            <img src="{{ asset('storage/events/' . $event->image) }}" class="d-block w-100 h-100" style="object-fit: cover;" alt="{{ $event->title }}">
-                            <div class="position-absolute top-0 start-0 w-100 h-100 overlay-dark"></div>
-
-                            <div class="carousel-caption d-flex flex-column align-items-center justify-content-center h-100 my-0 py-0 z-2">
-                                <div class="container text-center">
-                                    <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold mb-3 shadow-sm">
-                                        <i class="fas fa-sparkles me-1"></i> Featured Event OSIS
-                                    </span>
-                                    <h1 class="display-4 fw-bold text-white mb-3 text-shadow-premium">{{ $event->title }}</h1>
-                                    <p class="lead text-light opacity-90 mb-4 max-w-2xl mx-auto text-shadow-premium">
-                                        {{ Str::limit($event->description, 120, '...') }}
-                                    </p>
-                                    <div class="d-flex justify-content-center gap-3">
-                                        <a href="#events" class="btn btn-warning text-dark fw-bold rounded-pill px-4 py-2 shadow">
-                                            <i class="fas fa-calendar-alt me-2"></i>Lihat Event
-                                        </a>
-                                        <a href="#schedule" class="btn btn-outline-light fw-semibold rounded-pill px-4 py-2">
-                                            <i class="fas fa-clock me-2"></i>Piket Hari Ini
-                                        </a>
-                                    </div>
-                                </div>
+                        <div class="carousel-item {{ !$activeSet ? 'active' : '' }} h-100">
+                            <img src="{{ asset('storage/events/' . $event->image) }}" alt="{{ $event->title }}">
+                            <div class="hero-overlay-content">
+                                <span class="badge bg-info text-dark px-3 py-2 rounded-pill fw-bold mb-3 shadow">
+                                    <i class="fas fa-star me-1"></i> Featured Event OSIS
+                                </span>
+                                <h1 class="display-3 fw-bold text-white mb-3 text-gradient">{{ $event->title }}</h1>
+                                <p class="lead text-white-50 mb-4 mx-auto" style="max-width: 750px;">
+                                    {{ Str::limit($event->description, 130, '...') }}
+                                </p>
+                                <a href="#piket" class="btn btn-info text-dark btn-lg rounded-pill px-5 fw-bold shadow">Lihat Aktivitas Hari Ini</a>
                             </div>
                         </div>
                         @php $activeSet = true; @endphp
@@ -251,149 +331,221 @@
                 @endforelse
 
                 @if(!$activeSet)
-                    <div class="carousel-item active" style="background: radial-gradient(circle at top right, #1e3c72 0%, #2a5298 50%, #0f2027 100%);">
-                        <div class="carousel-caption d-flex flex-column align-items-center justify-content-center h-100 my-0 py-0 z-2">
-                            <div class="container text-center">
-                                <span class="badge bg-white bg-opacity-10 text-warning px-3 py-2 rounded-pill fw-medium mb-3">
-                                    <i class="fas fa-sparkles me-1"></i> Official OSIS Web Portal
-                                </span>
-                                <h1 class="display-4 fw-bold text-white mb-3">Selamat Datang di Portal OSIS</h1>
-                                <p class="lead text-light opacity-90 mb-4">Inovasi, Aksi & Kepemimpinan Siswa Intra Sekolah.</p>
-                                <a href="#events" class="btn btn-warning text-dark fw-bold rounded-pill px-4 py-2 shadow">
-                                    <i class="fas fa-calendar-alt me-2"></i>Lihat Event
-                                </a>
-                            </div>
+                    <div class="carousel-item active h-100" style="background: radial-gradient(circle at top right, #1e3c72 0%, #0a192f 100%);">
+                        <div class="hero-overlay-content">
+                            <h1 class="display-3 fw-bold text-white mb-3 text-gradient">Selamat Datang di Portal OSIS</h1>
+                            <p class="lead text-white-50 mb-4">Inovasi, Aksi & Kepemimpinan Siswa Intra Sekolah.</p>
+                            <a href="#struktur" class="btn btn-info text-dark btn-lg rounded-pill px-5 fw-bold shadow">Kenali Pengurus</a>
                         </div>
                     </div>
                 @endif
             </div>
 
-            <button class="carousel-control-prev z-3" type="button" data-bs-target="#heroEventCarousel" data-bs-slide="prev">
-                <div class="custom-carousel-btn">
-                    <i class="fas fa-chevron-left"></i>
-                </div>
+            <button class="carousel-control-prev z-3" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <div class="custom-carousel-btn"><i class="fas fa-chevron-left"></i></div>
             </button>
-            <button class="carousel-control-next z-3" type="button" data-bs-target="#heroEventCarousel" data-bs-slide="next">
-                <div class="custom-carousel-btn">
-                    <i class="fas fa-chevron-right"></i>
-                </div>
+            <button class="carousel-control-next z-3" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <div class="custom-carousel-btn"><i class="fas fa-chevron-right"></i></div>
             </button>
         </div>
     </section>
 
-    <section id="structure" class="py-5 mt-4">
-        <div class="container text-center">
-            <span class="text-primary fw-bold text-uppercase tracking-wider small" data-aos="fade-up">Kepengurusan Harian</span>
-            <h2 class="fw-bold mb-5" data-aos="fade-up">Struktur Inti OSIS</h2>
-            
-            <div class="row g-4 justify-content-center">
-                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
-                    <div class="leadership-card p-4 shadow-sm border text-center h-100">
-                        <div class="icon-box"><i class="fas fa-user-tie fa-2x"></i></div>
-                        <h4 class="fw-bold mb-1 text-dark">Ipan Muzaki</h4>
-                        <span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-3 py-2 rounded-pill mb-3">Ketua Osis</span>
-                        <p class="text-muted small mb-0">Memimpin organisasi dan bertanggung jawab penuh atas seluruh program kerja OSIS.</p>
-                    </div>
-                </div>
-            <div class="row g-4 justify-content-center">
-                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
-                    <div class="leadership-card p-4 shadow-sm border text-center h-100">
-                        <div class="icon-box"><i class="fas fa-user-tie fa-2x"></i></div>
-                        <h4 class="fw-bold mb-1 text-dark">Amel</h4>
-                        <span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-3 py-2 rounded-pill mb-3">Wakil Osis</span>
-                        <p class="text-muted small mb-0">Memimpin organisasi dan bertanggung jawab penuh atas seluruh program kerja OSIS.</p>
-                    </div>
-                </div>
-                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
-                    <div class="leadership-card p-4 shadow-sm border text-center h-100">
-                        <div class="icon-box"><i class="fas fa-file-signature fa-2x"></i></div>
-                        <h4 class="fw-bold mb-1 text-dark">Rafif Hibatullah</h4>
-                        <span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-3 py-2 rounded-pill mb-3">Sekretaris Osis</span>
-                        <p class="text-muted small mb-0">Mengelola administrasi, surat-menyurat, serta pendataan arsip kegiatan.</p>
-                    </div>
-                </div>
-                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
-                    <div class="leadership-card p-4 shadow-sm border text-center h-100">
-                        <div class="icon-box"><i class="fas fa-wallet fa-2x"></i></div>
-                        <h4 class="fw-bold mb-1 text-dark">Chelse novita sari</h4>
-                        <span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-3 py-2 rounded-pill mb-3">Bendahara Osis</span>
-                        <p class="text-muted small mb-0">Bertanggung jawab atas pengelolaan keuangan, arus kas, dan transparansi anggaran.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="events" class="py-5 bg-light">
+    <section id="visimisi" class="py-5 my-4">
         <div class="container py-4">
-            <div class="row text-center mb-5" data-aos="fade-up">
-                <div class="col-md-8 mx-auto">
-                    <span class="text-primary fw-bold text-uppercase tracking-wider small">Agenda Terdekat</span>
-                    <h2 class="fw-bold mt-1"><i class="fas fa-calendar-check text-primary me-2"></i>Event Mendatang</h2>
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <span class="text-info fw-bold text-uppercase small">Arah & Tujuan</span>
+                    <h2 class="display-6 fw-bold mb-3 mt-1">Visi Utama OSIS</h2>
+                    <p class="text-muted lead mb-4">Mewujudkan OSIS sebagai wadah pengembangan potensi siswa yang berkarakter, inovatif, bertakwa, dan unggul dalam teknologi.</p>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-circle fs-4"><i class="fas fa-bullseye"></i></div>
+                        <div>
+                            <h6 class="fw-bold mb-0">Berintegritas Tinggi</h6>
+                            <small class="text-muted">Menjadi teladan baik di dalam maupun di luar lingkungan sekolah.</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="card border-0 bg-primary text-white p-4 p-md-5 rounded-4 shadow-lg" style="background: linear-gradient(135deg, #0a192f 0%, #172a45 100%);">
+                        <h4 class="fw-bold mb-4 text-info"><i class="fas fa-rocket me-2"></i>Misi Strategis</h4>
+                        <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+                            <li class="d-flex gap-3"><i class="fas fa-check-circle text-info mt-1"></i><span>Menumbuhkan keimanan dan ketaqwaan kepada Tuhan YME.</span></li>
+                            <li class="d-flex gap-3"><i class="fas fa-check-circle text-info mt-1"></i><span>Meningkatkan disiplin, jiwa patriotisme (Bela Negara), serta kebudayaan.</span></li>
+                            <li class="d-flex gap-3"><i class="fas fa-check-circle text-info mt-1"></i><span>Mengembangkan potensi kecakapan bahasa asing dan penguasaan TIK.</span></li>
+                            <li class="d-flex gap-3"><i class="fas fa-check-circle text-info mt-1"></i><span>Membangun komunikasi inklusif serta transparansi kegiatan sekolah.</span></li>
+                        </ul>
+                    </div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <div class="row g-4">
+    <section id="struktur" class="py-5 bg-light rounded-5 mx-2 mx-md-4 shadow-sm">
+        <div class="container py-4 text-center">
+            <span class="text-info fw-bold text-uppercase small" data-aos="fade-up">Kepengurusan Harian</span>
+            <h2 class="fw-bold mb-5 mt-1" data-aos="fade-up">Struktur Pimpinan OSIS</h2>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="leader-card">
+                        <div class="leader-avatar-circle"><i class="fas fa-user-tie"></i></div>
+                        <h4 class="fw-bold mb-1">Ipan Muzaki</h4>
+                        <span class="badge bg-info bg-opacity-10 text-info fw-bold px-3 py-2 rounded-pill mb-3">Ketua OSIS</span>
+                        <p class="text-muted small mb-0">Penanggung jawab utama & pengambil keputusan tertinggi organisasi.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="leader-card">
+                        <div class="leader-avatar-circle"><i class="fas fa-user-shield"></i></div>
+                        <h4 class="fw-bold mb-1">Amelia</h4>
+                        <span class="badge bg-info bg-opacity-10 text-info fw-bold px-3 py-2 rounded-pill mb-3">Wakil Ketua</span>
+                        <p class="text-muted small mb-0">Mendampingi Ketua & mengoordinasikan internal kepengurusan.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="leader-card">
+                        <div class="leader-avatar-circle"><i class="fas fa-file-signature"></i></div>
+                        <h4 class="fw-bold mb-1">Rafif Hibatullah</h4>
+                        <span class="badge bg-info bg-opacity-10 text-info fw-bold px-3 py-2 rounded-pill mb-3">Sekretaris</span>
+                        <p class="text-muted small mb-0">Mengelola sistem administrasi, kearsipan & persuratan.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="leader-card">
+                        <div class="leader-avatar-circle"><i class="fas fa-wallet"></i></div>
+                        <h4 class="fw-bold mb-1">Chelse Novita Sari</h4>
+                        <span class="badge bg-info bg-opacity-10 text-info fw-bold px-3 py-2 rounded-pill mb-3">Bendahara</span>
+                        <p class="text-muted small mb-0">Bertanggung jawab atas tata kelola keuangan & transparansi kas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sekbit" class="py-5 my-4">
+        <div class="container py-4">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="text-info fw-bold text-uppercase small">Bidang Keahlian</span>
+                <h2 class="fw-bold mt-1">Sekbid OSIS</h2>
+                <p class="text-muted small">Klik pada bidang untuk melihat daftar pengurus & anggota</p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="100">
+                    <a href="{{ route('sekbit.show', 'keagamaan') }}" class="sekbit-link">
+                        <div class="sekbit-box">
+                            <div class="sekbit-icon"><i class="fas fa-mosque"></i></div>
+                            <h5 class="fw-bold mb-1 text-dark">Keagamaan</h5>
+                            <p class="text-muted small mb-2">Iman & takwa.</p>
+                            <span class="badge-click"><i class="fas fa-arrow-right me-1"></i> Lihat</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="200">
+                    <a href="{{ route('sekbit.show', 'bela-negara') }}" class="sekbit-link">
+                        <div class="sekbit-box">
+                            <div class="sekbit-icon"><i class="fas fa-flag"></i></div>
+                            <h5 class="fw-bold mb-1 text-dark">Bela Negara</h5>
+                            <p class="text-muted small mb-2">Patriotisme.</p>
+                            <span class="badge-click"><i class="fas fa-arrow-right me-1"></i> Lihat</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="300">
+                    <a href="{{ route('sekbit.show', 'bahasa-asing') }}" class="sekbit-link">
+                        <div class="sekbit-box">
+                            <div class="sekbit-icon"><i class="fas fa-language"></i></div>
+                            <h5 class="fw-bold mb-1 text-dark">Bahasa Asing</h5>
+                            <p class="text-muted small mb-2">Bahasa global.</p>
+                            <span class="badge-click"><i class="fas fa-arrow-right me-1"></i> Lihat</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="400">
+                    <a href="{{ route('sekbit.show', 'umum') }}" class="sekbit-link">
+                        <div class="sekbit-box">
+                            <div class="sekbit-icon"><i class="fas fa-users"></i></div>
+                            <h5 class="fw-bold mb-1 text-dark">Umum</h5>
+                            <p class="text-muted small mb-2">Humas & sosial.</p>
+                            <span class="badge-click"><i class="fas fa-arrow-right me-1"></i> Lihat</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="500">
+                    <a href="{{ route('sekbit.show', 'tik') }}" class="sekbit-link">
+                        <div class="sekbit-box">
+                            <div class="sekbit-icon"><i class="fas fa-laptop-code"></i></div>
+                            <h5 class="fw-bold mb-1 text-dark">T.I.K</h5>
+                            <p class="text-muted small mb-2">Digitalisasi.</p>
+                            <span class="badge-click"><i class="fas fa-arrow-right me-1"></i> Lihat</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="600">
+                    <a href="{{ route('sekbit.show', 'kesenian') }}" class="sekbit-link">
+                        <div class="sekbit-box">
+                            <div class="sekbit-icon"><i class="fas fa-palette"></i></div>
+                            <h5 class="fw-bold mb-1 text-dark">Kesenian</h5>
+                            <p class="text-muted small mb-2">Seni & budaya.</p>
+                            <span class="badge-click"><i class="fas fa-arrow-right me-1"></i> Lihat</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-5 bg-dark text-white rounded-5 mx-2 mx-md-4 shadow-lg">
+        <div class="container py-4">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="text-info fw-bold text-uppercase small">Momen Kegiatan</span>
+                <h2 class="fw-bold text-white mt-1">Dokumentasi Event</h2>
+            </div>
+
+            <div class="row g-3">
                 @forelse($latestEvents as $event)
-                    <div class="col-md-4" data-aos="fade-up">
-                        <div class="card modern-card h-100 shadow-sm overflow-hidden">
-                            @if($event->image)
-                                <img src="{{ asset('storage/events/' . $event->image) }}" class="card-img-top" alt="{{ $event->title }}" style="height: 220px; object-fit: cover;">
-                            @else
-                                <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 220px;">
-                                    <i class="fas fa-image fa-3x opacity-50"></i>
-                                </div>
-                            @endif
-                            <div class="card-body p-4">
-                                <span class="badge bg-primary bg-opacity-10 text-primary mb-2 px-3 py-2 rounded-pill fw-semibold">
-                                    {{ $event->department->name ?? 'OSIS Umum' }}
-                                </span>
-                                <h5 class="card-title fw-bold text-dark mt-1">{{ $event->title }}</h5>
-                                <p class="card-text text-muted small mb-3">
-                                    <i class="fas fa-location-dot me-1 text-danger"></i> {{ $event->location }}
-                                </p>
-                                <p class="card-text text-secondary small">
-                                    {{ Str::limit($event->description, 90, '...') }}
-                                </p>
+                    @if($event->image)
+                        <div class="col-md-4" data-aos="fade-up">
+                            <div class="doc-item">
+                                <img src="{{ asset('storage/events/' . $event->image) }}" alt="{{ $event->title }}">
                             </div>
                         </div>
-                    </div>
+                    @endif
                 @empty
-                    <div class="col-12" data-aos="fade-up">
-                        <div class="card modern-card text-center py-5 shadow-sm">
-                            <i class="fas fa-calendar-xmark fa-3x text-muted mb-3"></i>
-                            <h5 class="fw-bold text-secondary">Belum Ada Event Dipublikasikan</h5>
-                            <p class="text-muted small mb-0">Pantau terus halaman ini untuk mendapatkan info kegiatan terbaru!</p>
-                        </div>
-                    </div>
+                    <div class="col-12 text-center text-muted py-4">Belum ada foto dokumentasi event.</div>
                 @endforelse
             </div>
         </div>
     </section>
 
-    <section id="schedule" class="py-5 bg-white">
+    <section id="piket" class="py-5 my-4">
         <div class="container py-4">
             <div class="row text-center mb-5" data-aos="fade-up">
                 <div class="col-md-8 mx-auto">
-                    <span class="text-primary fw-bold text-uppercase tracking-wider small">Transparansi Tugas</span>
-                    <h2 class="fw-bold mt-1"><i class="fas fa-clipboard-user text-primary me-2"></i>Jadwal Piket Hari Ini</h2>
-                    <p class="text-muted">Petugas aktif untuk hari <span class="badge bg-primary px-3 py-2 fs-6 rounded-pill">{{ $todayName }}</span></p>
+                    <span class="text-info fw-bold text-uppercase small">Transparansi Tugas</span>
+                    <h2 class="fw-bold mt-1">Jadwal Piket Hari Ini</h2>
+                    <p class="text-muted">Petugas aktif untuk hari <span class="badge bg-info text-dark px-3 py-2 rounded-pill fw-bold">{{ $todayName }}</span></p>
                 </div>
             </div>
 
             <div class="row justify-content-center" data-aos="fade-up">
                 <div class="col-lg-10">
-                    <div class="card table-modern shadow-sm border-0">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
                         <div class="card-body p-0">
                             @if($todaySchedules->count() > 0)
                                 <div class="table-responsive">
                                     <table class="table table-hover align-middle mb-0">
                                         <thead class="table-light">
                                             <tr>
-                                                <th scope="col" class="px-4 py-3"><i class="fas fa-user-check me-1 text-primary"></i> Petugas Piket</th>
-                                                <th scope="col"><i class="fas fa-list-check me-1 text-primary"></i> Tugas / Piket</th>
-                                                <th scope="col"><i class="fas fa-clock me-1 text-primary"></i> Jam Tugas</th>
-                                                <th scope="col"><i class="fas fa-map-pin me-1 text-primary"></i> Lokasi</th>
+                                                <th scope="col" class="px-4 py-3">Petugas Piket</th>
+                                                <th scope="col">Tugas</th>
+                                                <th scope="col">Waktu Tugas</th>
+                                                <th scope="col">Lokasi</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -418,9 +570,9 @@
                                 </div>
                             @else
                                 <div class="text-center py-5">
-                                    <i class="fas fa-mug-saucer fa-3x text-muted mb-3"></i>
+                                    <i class="fas fa-coffee fa-3x text-muted mb-3"></i>
                                     <h6 class="fw-bold text-dark">Tidak Ada Jadwal Piket</h6>
-                                    <p class="text-muted small mb-0">Hari {{ $todayName }} tidak ada petugas piket yang dijadwalkan.</p>
+                                    <p class="text-muted small mb-0">Tidak ada petugas yang dijadwalkan untuk hari {{ $todayName }}.</p>
                                 </div>
                             @endif
                         </div>
@@ -430,15 +582,30 @@
         </div>
     </section>
 
-    <footer class="footer-premium">
+    <footer>
         <div class="container text-center">
-            <h3 class="fw-bold text-white mb-2">OSIS<span class="text-primary">APP</span></h3>
-            <p class="mb-3 text-white-50 small">Portal Manajemen & Informasi Organisasi Siswa Intra Sekolah</p>
-            <hr class="border-secondary border-opacity-25 my-3">
-            <p class="small mb-0 text-white-50">
-                Designed & Developed with <i class="fas fa-heart text-danger mx-1"></i> by 
-                <a href="#" class="dev-name">Rafif Hibatullah</a>
-            </p>
+            <h3 class="fw-bold text-white mb-2">OSIS<span class="text-info">PORTAL</span></h3>
+            <p class="text-white-50 small mb-4">Portal Informasi Terpadu & Transparansi Organisasi Siswa Intra Sekolah</p>
+
+            <div class="d-flex justify-content-center gap-3 mb-4 d-md-none">
+                <a href="https://www.instagram.com/osis.smknegeri3sekayu?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="social-icon-circle"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@osis.smektris?is_from_webapp=1&sender_device=pc" target="_blank" class="social-icon-circle"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.youtube.com/@smektrisofficial703" target="_blank" class="social-icon-circle"><i class="fab fa-youtube"></i></a>
+            </div>
+
+            <hr class="border-secondary opacity-25 my-4">
+
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+                <p class="small mb-0 text-white-50">&copy; {{ date('Y') }} OsisApp. All Rights Reserved.</p>
+                
+                <div class="d-flex align-items-center gap-2 mt-2 mt-md-0">
+                    <p class="small mb-0 text-white-50">Designed & Developed by</p>
+                    <span class="text-info fw-bold">RAFIF HIBATULLAH</span>
+                    <a href="{{ url('/home') }}" class="secret-portal ms-2" title="Dashboard Access">
+                        <i class="fas fa-key small"></i>
+                    </a>
+                </div>
+            </div>
         </div>
     </footer>
 
